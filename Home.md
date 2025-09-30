@@ -38,3 +38,61 @@ Este proyecto busca diseñar un **sistema de recomendación personalizado**, ins
 ## 3) ¿Cómo lo aplico en mi proyecto?
 - **Corte 1:** Recomendador CBF (perfil histórico + reciente + estado de ánimo + popularidad).  
 - **Corte 2:** Integramos **k-NN item-based** como score colaborativo, y lo mezclamos con el score CBF:  
+Con esto se mejora la personalización y se cumple el objetivo de aplicar un algoritmo central.
+
+---
+
+## 4) Aplicación práctica – POC
+### Código Python (extracto)
+```python
+from collections import defaultdict
+import heapq
+
+item_to_users = defaultdict(set)
+for u, data in USERS.items():
+  for t in data["history"]:
+      item_to_users[t].add(u)
+
+def cosine_items(i, j):
+  Ui, Uj = item_to_users.get(i, set()), item_to_users.get(j, set())
+  if not Ui or not Uj: return 0.0
+  inter = len(Ui & Uj)
+  return inter / ((len(Ui) * len(Uj)) ** 0.5)
+
+def build_item_neighbors(K=15):
+  neighbors = {}
+  items = list(item_to_users.keys())
+  for i in items:
+      sims = []
+      for j in items:
+          if j == i: continue
+          s = cosine_items(i, j)
+          if s > 0: sims.append((s, j))
+      sims.sort(reverse=True)
+      neighbors[i] = [(j, s) for s, j in sims[:K]]
+  return neighbors
+
+ITEM_NEIGHBORS = build_item_neighbors()
+
+def knn_item_score(user_history, candidate):
+  s = 0.0
+  for i in user_history:
+      for j, sim in ITEM_NEIGHBORS.get(i, []):
+          if j == candidate:
+              s += sim
+              break
+  return s
+
+def recommend_hybrid(user_history, mood, top_n=5, w_collab=0.5):
+  seen = set(user_history)
+  profile_long, profile_recent = build_profiles(user_history, CATALOG)
+  scored = []
+  for item in CATALOG:
+      t = item["title"]
+      if t in seen: continue
+      s_cbf = score_item(item, profile_long, profile_recent, mood)
+      s_knn = knn_item_score(user_history, t)
+      s = (1-w_collab)*s_cbf + w_collab*s_knn
+      why = explain_reason(profile_long, profile_recent, item, mood)
+      scored.append((t, s, why + "; +similar a lo que te gustó"))
+  return heapq.nlargest(top_n, scored, key=lambda x: x[1])
