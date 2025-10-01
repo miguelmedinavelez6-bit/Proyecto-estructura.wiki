@@ -120,6 +120,36 @@ python poc_knn.py
 ...
 ````
 
+---
+
+# 📊 Resultados y Análisis
+
+```markdown
+# Resultados y Análisis
+
+### Métricas evaluadas
+- Prec@K
+- Recall@K
+- NDCG@K
+- Tiempo por consulta
+- Memoria usada
+
+### Protocolo
+- Dataset sintético (usuarios e historial del Corte 1).
+- Holdout temporal simple.
+
+### Resultados (ejemplo plantilla)
+| Modelo        | Prec@5 | Recall@5 | NDCG@5 | Tiempo/consulta | Memoria |
+|---------------|--------|----------|--------|-----------------|---------|
+| CBF (Corte 1) | 0.xx   | 0.xx     | 0.xx   | x ms            | x MB    |
+| k-NN item     | 0.xx   | 0.xx     | 0.xx   | x ms            | x MB    |
+| Híbrido       | **0.xx** | **0.xx** | **0.xx** | x ms | x MB |
+
+### Análisis
+1. El modelo híbrido mejora las métricas de precisión y ranking.  
+2. El tiempo de consulta crece con k, pero se mantiene manejable gracias al heap.  
+3. El peso ω permite balancear entre diversidad (CBF) y afinidad (k-NN).
+
 ## Explicacion Codigo
 
 Este codigo complementa el codigo que ya se habia presentado para el corte 1.
