@@ -95,3 +95,11 @@ def recommend_hybrid(user_history, mood, top_n=5, w_collab=0.5):
       why = explain_reason(profile_long, profile_recent, item, mood)
       scored.append((t, s, why + "; +similar a lo que te gustó"))
   return heapq.nlargest(top_n, scored, key=lambda x: x[1])
+```
+## Salida Esperada
+
+```Historial: ['Toy Story', 'Coco', 'Inside Out', 'Soul']
+- Zootopia                 | score=... | se parece a lo que viste recientemente (comedy, family); +similar a lo que te gustó
+- Moana                    | score=... | coincide con tus gustos de siempre (adventure, family); +similar a lo que te gustó
+...
+````
