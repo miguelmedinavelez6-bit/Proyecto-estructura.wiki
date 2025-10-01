@@ -128,9 +128,9 @@ python poc_knn.py
 # Resultados y Análisis
 
 ### Métricas evaluadas
-- Prec@K
+- Precisión en Top-K
 - Recall@K
-- NDCG@K
+- Cobertura en Top-K
 - Tiempo por consulta
 - Memoria usada
 
@@ -139,11 +139,11 @@ python poc_knn.py
 - Holdout temporal simple.
 
 ### Resultados (ejemplo plantilla)
-| Modelo        | Prec@5 | Recall@5 | NDCG@5 | Tiempo/consulta | Memoria |
-|---------------|--------|----------|--------|-----------------|---------|
-| CBF (Corte 1) | 0.xx   | 0.xx     | 0.xx   | x ms            | x MB    |
-| k-NN item     | 0.xx   | 0.xx     | 0.xx   | x ms            | x MB    |
-| Híbrido       | **0.xx** | **0.xx** | **0.xx** | x ms | x MB |
+| Modelo        | Precisión en Top-K | Cobertura en Top-K | Normalized Discounted Cumulative Gain | Tiempo/consulta | Memoria |
+|---------------|--------------------|--------------------|---------------------------------------|-----------------|---------|
+| CBF (Corte 1) | 0.xx               | 0.xx               | 0.xx                                  | x ms            | x MB    |
+| k-NN item     | 0.xx               | 0.xx               | 0.xx                                  | x ms            | x MB    |
+| Híbrido       | **0.xx**           | **0.xx**           | **0.xx**                              | x ms            | x MB    |
 
 ### Análisis
 1. El modelo híbrido mejora las métricas de precisión y ranking.  
