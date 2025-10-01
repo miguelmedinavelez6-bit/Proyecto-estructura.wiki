@@ -94,12 +94,23 @@ def recommend_hybrid(user_history, mood, top_n=5, w_collab=0.5):
       scored.append((t, s, why + "; +similar a lo que te gustó"))
   return heapq.nlargest(top_n, scored, key=lambda x: x[1])
 ```
-## Explicacion Codigo
 
-Este codigo complementa el codigo que ya se habia presentado para el corte 1.
+---
 
+# ⚙️ POC – Demostración
 
-El programa implementa un sistema de recomendación híbrido tipo Netflix, combinando técnicas de Content-Based Filtering (CBF) y Collaborative Filtering (k-NN basado en ítems). Primero, a cada usuario se le construyen dos perfiles: uno de largo plazo, con sus géneros y etiquetas más frecuentes en todo su historial, y otro reciente, con las características de las últimas películas vistas. Luego, se ajustan las recomendaciones según el estado de ánimo, usando emojis que se traducen a géneros, y también se incluye la popularidad como factor de desempate. Para la parte colaborativa, el sistema calcula similitud entre ítems usando coseno sobre co-consumo y arma vecinos más cercanos (k-NN). Finalmente, ambos enfoques se combinan en un modelo híbrido que genera un Top-N de títulos recomendados, acompañado de explicaciones del porqué cada recomendación es relevante para el usuario.
+```markdown
+# POC – Demostración
+
+### Caso de prueba
+Usuario: **ana**  
+Historial: ["Toy Story", "Coco", "Inside Out", "Soul"]  
+Estado de ánimo: 😊
+
+### Ejecución
+```bash
+python poc_knn.py
+
 
 ## Salida Esperada
 
@@ -108,6 +119,13 @@ El programa implementa un sistema de recomendación híbrido tipo Netflix, combi
 - Moana                    | score=... | coincide con tus gustos de siempre (adventure, family); +similar a lo que te gustó
 ...
 ````
+
+## Explicacion Codigo
+
+Este codigo complementa el codigo que ya se habia presentado para el corte 1.
+
+
+El programa implementa un sistema de recomendación híbrido tipo Netflix, combinando técnicas de Content-Based Filtering (CBF) y Collaborative Filtering (k-NN basado en ítems). Primero, a cada usuario se le construyen dos perfiles: uno de largo plazo, con sus géneros y etiquetas más frecuentes en todo su historial, y otro reciente, con las características de las últimas películas vistas. Luego, se ajustan las recomendaciones según el estado de ánimo, usando emojis que se traducen a géneros, y también se incluye la popularidad como factor de desempate. Para la parte colaborativa, el sistema calcula similitud entre ítems usando coseno sobre co-consumo y arma vecinos más cercanos (k-NN). Finalmente, ambos enfoques se combinan en un modelo híbrido que genera un Top-N de títulos recomendados, acompañado de explicaciones del porqué cada recomendación es relevante para el usuario.
 
 
 
