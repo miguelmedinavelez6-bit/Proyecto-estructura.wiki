@@ -16,26 +16,26 @@ Este proyecto busca diseñar un **sistema de recomendación personalizado**, ins
 
 ## 1) Contexto: ¿Qué es el algoritmo?
 **Nombre:** *k-NN item-based* (vecinos más cercanos entre ítems).  
-**Descripción:** El algoritmo k-NN item-based recomienda productos o contenidos a los usuarios basándose en la similitud con los ítems que ya han consumido otros usuarios. Encuentra productos similares a los que te gustan y te sugiere los más relevantes.
+**Descripción:** El algoritmo k-NN item-based es utilizado en sistemas de recomendación para predecir qué productos o contenidos un usuario podría preferir, basándose en los ítems que ya ha consumido. A diferencia del enfoque k-NN user-based (que se basa en la similitud entre usuarios), k-NN item-based se enfoca en encontrar productos similares a los que el usuario ya ha visto o comprado. Esto se logra mediante el análisis de co-consumo entre usuarios, donde se identifican ítems que han sido consumidos juntos con frecuencia.
 
 **Complejidad:**
 - Precómputo: O(|I|·d), donde d es la media de co-ocurrencias por ítem.
 - Consulta: O(H·k + C·logN), donde H es el historial del usuario, k vecinos por ítem y C candidatos.
-- Espacio: O(Σ_t |U_t| + |I|·k).
+- Espacio: O(Σ_t |U_t| + |I|·k). donde U_t es el número de usuarios, I es el número de ítems y k es el número de vecinos.
 
 **Clasificación:** Algoritmo de **búsqueda por similitud** (vecinos más cercanos).
 
 ---
 
 ## 2) ¿Qué hago con este algoritmo y dónde se clasifica?
-- **Clasificación:** El algoritmo mide la similitud por co-consumo de ítems entre usuarios, utilizando el concepto de k-NN (vecinos más cercanos). Esto significa que, basándose en los productos o contenidos que otros usuarios han consumido, el sistema identifica aquellos más similares a los que un usuario ya ha visto o utilizado.
-- **Uso general:** Este algoritmo es útil para encontrar ítems parecidos entre sí, ya sea para recomendar productos similares a los que ya le gustan a un usuario, o para hacer agrupaciones de ítems que tienen características o patrones de consumo comunes.
-
+- **Clasificación:** El algoritmo k-NN item-based pertenece a la categoría de algoritmos de búsqueda por similitud. Se clasifica como un enfoque colaborativo, porque recomienda ítems similares a aquellos que el usuario ya ha consumido, basándose en el comportamiento de otros usuarios. Esta técnica se utiliza principalmente en sistemas de recomendación, y es efectiva para tareas de recomendación personalizada, clustering de productos o agrupación de ítems.
+- **Uso general:** Este algoritmo es útil cuando se necesita recomendar productos o contenidos similares a los gustos previos de un usuario. Además, es útil para sistemas que requieren análisis de similitud entre ítems, como el sistema de recomendaciones de Netflix o Amazon, donde se sugiere contenido relacionado basado en el comportamiento de otros usuarios con preferencias similares.
 ---
 
 ## 3) ¿Cómo lo aplico en mi proyecto?
-- **Corte 1:**  Recomendador CBF (Content-Based Filtering): En este enfoque, se usa el historial de consumo del usuario y su preferencia más reciente, junto con su estado de ánimo y la popularidad de los ítems, para hacer recomendaciones personalizadas. 
-- **Corte 2:** Integración con k-NN item-based: Este método se puede combinar con k-NN item-based para hacer recomendaciones colaborativas. En este caso, el algoritmo encuentra productos similares a los que le gustan al usuario y los mezcla con el puntaje de recomendación basado en el perfil personal (CBF). Esta combinación mejora la personalización de las recomendaciones y permite aplicar un algoritmo central de recomendación que utiliza tanto la similitud entre ítems como las preferencias individuales.
+- **Corte 1:**  El proyecto se centra en un sistema de recomendación para un servicio de streaming tipo Netflix. En el primer corte, implementamos un sistema de recomendaciones basado en Content-Based Filtering (CBF), utilizando el historial de consumo de los usuarios y sus preferencias recientes para sugerir contenido relevante.
+- **Corte 2:** Para enriquecer las recomendaciones, en este segundo corte integramos el algoritmo k-NN item-based. Este método complementa el sistema CBF al sugerir ítems basados no solo en las características de los productos, sino también en su similitud con otros ítems consumidos por otros usuarios. Al combinar CBF (basado en el perfil del usuario) y k-NN item-based (basado en la similitud de ítems), conseguimos un sistema de recomendaciones híbrido que aumenta la precisión y personalización de las sugerencias, mejorando la experiencia del usuario.
+- ** Justificación de la elección:** Elegimos el algoritmo k-NN item-based porque es ideal para sistemas de recomendación basados en la similitud de productos, lo que mejora la calidad de las recomendaciones al ofrecer ítems similares a los que el usuario ya ha mostrado interés. Además, la combinación de ambos enfoques (CBF y k-NN) permite que el sistema se adapte mejor a los gustos específicos de los usuarios, ofreciendo recomendaciones más precisas.
 
 ---
 
