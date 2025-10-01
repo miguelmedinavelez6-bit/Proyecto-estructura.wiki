@@ -30,15 +30,14 @@ Este proyecto busca diseñar un **sistema de recomendación personalizado**, ins
 ---
 
 ## 2) ¿Qué hago con este algoritmo y dónde se clasifica?
-- **Clasificación:** Similitud por co-consumo (k-NN).
-- **Uso general:** Encontrar ítems parecidos y recomendar por agregación de similitudes ponderadas.
+- **Clasificación:** El algoritmo mide la similitud por co-consumo de ítems entre usuarios, utilizando el concepto de k-NN (vecinos más cercanos). Esto significa que, basándose en los productos o contenidos que otros usuarios han consumido, el sistema identifica aquellos más similares a los que un usuario ya ha visto o utilizado.
+- **Uso general:** Este algoritmo es útil para encontrar ítems parecidos entre sí, ya sea para recomendar productos similares a los que ya le gustan a un usuario, o para hacer agrupaciones de ítems que tienen características o patrones de consumo comunes.
 
 ---
 
 ## 3) ¿Cómo lo aplico en mi proyecto?
-- **Corte 1:** Recomendador CBF (perfil histórico + reciente + estado de ánimo + popularidad).  
-- **Corte 2:** Integramos **k-NN item-based** como score colaborativo, y lo mezclamos con el score CBF:  
-Con esto se mejora la personalización y se cumple el objetivo de aplicar un algoritmo central.
+- **Corte 1:**  Recomendador CBF (Content-Based Filtering): En este enfoque, se usa el historial de consumo del usuario y su preferencia más reciente, junto con su estado de ánimo y la popularidad de los ítems, para hacer recomendaciones personalizadas. 
+- **Corte 2:** Integración con k-NN item-based: Este método se puede combinar con k-NN item-based para hacer recomendaciones colaborativas. En este caso, el algoritmo encuentra productos similares a los que le gustan al usuario y los mezcla con el puntaje de recomendación basado en el perfil personal (CBF). Esta combinación mejora la personalización de las recomendaciones y permite aplicar un algoritmo central de recomendación que utiliza tanto la similitud entre ítems como las preferencias individuales.
 
 ---
 
