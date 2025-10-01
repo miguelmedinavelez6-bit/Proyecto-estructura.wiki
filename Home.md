@@ -18,7 +18,7 @@ Este proyecto busca diseñar un **sistema de recomendación personalizado**, ins
 
 ## 1) Contexto: ¿Qué es el algoritmo?
 **Nombre:** *k-NN item-based* (vecinos más cercanos entre ítems).  
-**Descripción:** Calcula la **similitud entre títulos** a partir de co-consumo de usuarios y rasgos. Para un usuario, suma las similitudes de su historial con ítems no vistos y los ordena.
+**Descripción:** El algoritmo k-NN item-based recomienda productos o contenidos a los usuarios basándose en la similitud con los ítems que ya han consumido otros usuarios. Encuentra productos similares a los que te gustan y te sugiere los más relevantes.
 
 **Complejidad:**
 - Precómputo: O(|I|·d), donde d es la media de co-ocurrencias por ítem.
