@@ -113,7 +113,7 @@ El programa implementa un sistema de recomendación híbrido tipo Netflix, combi
 
 
 ## Codigo de python en el corte 1
-```
+```python
 # -*- coding: utf-8 -*-
 # ---------------------------------------------------------
 # Recomendador educativo con múltiples perfiles (puro Python)
