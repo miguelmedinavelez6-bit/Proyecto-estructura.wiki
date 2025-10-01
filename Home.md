@@ -149,7 +149,7 @@ python poc_knn.py
 1. El modelo híbrido mejora las métricas de precisión y ranking.  
 2. El tiempo de consulta crece con k, pero se mantiene manejable gracias al heap.  
 3. El peso ω permite balancear entre diversidad (CBF) y afinidad (k-NN).
-
+```
 ## Explicacion Codigo
 
 Este codigo complementa el codigo que ya se habia presentado para el corte 1.
