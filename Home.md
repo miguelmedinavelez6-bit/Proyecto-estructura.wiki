@@ -9,11 +9,9 @@ Este proyecto busca diseñar un **sistema de recomendación personalizado**, ins
 - Presentar una **POC (Prueba de concepto)** en Python y GCL.
 
 ## 📖 Índice del Wiki
-- [[Algoritmo central del proyecto]]
-- [[POC – Demostración]]
-- [[Resultados y Análisis]]
-- [[Presentación (guion)]]
-- [[Anexos]]
+- Algoritmo central del proyecto
+- POC – Demostración
+- Resultados y Análisis
 # Algoritmo central del proyecto
 
 ## 1) Contexto: ¿Qué es el algoritmo?
